@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kakon Roy | Robotics & AI Engineer</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Mouse Follower Glow -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- 3D Background Container -->
+    <div id="threejs-container"></div>
+
+    <!-- Matrix Binary Background -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Main Website Container -->
+    <main class="main-container">
+        
+        <!-- ===== HERO SECTION ===== -->
+        <section id="hero" class="section-full">
+            <div class="hero-wrapper">
+                <!-- HUGE HUD PROFILE FRAME -->
+                <div class="hud-container" id="hudContainer">
+                    <!-- Outer Ring 1 -->
+                    <div class="ring outer-ring"></div>
+                    <!-- Outer Ring 2 (Faster) -->
+                    <div class="ring inner-ring"></div>
+                    <!-- Radar/Sweep Effect -->
+                    <div class="ring radar-ring"></div>
+                    <!-- Pulse Waves -->
+                    <div class="pulse-wave pulse-1"></div>
+                    <div class="pulse-wave pulse-2"></div>
+                    
+                    <!-- Profile Image -->
+                    <div class="profile-wrapper">
+                        <!-- REPLACE WITH YOUR IMAGE: profile.jpg -->
+                        <img src="https://via.placeholder.com/400" alt="Kakon Roy" class="profile-img" id="profileImg" />
+                    </div>
+                    
+                    <!-- Scanning HUD Overlay -->
+                    <div class="scan-line"></div>
+                    
+                    <!-- Circuit Trace Decorations -->
+                    <div class="circuit-1"></div>
+                    <div class="circuit-2"></div>
+                </div>
+
+                <!-- Typing & Bio -->
+                <div class="hero-content">
+                    <h1 class="name neon-text">KAKON ROY</h1>
+                    <div class="role-container">
+                        <span class="static-text">Electrical & Electronic Engineer</span>
+                    </div>
+                    <div class="typing-container">
+                        <span id="typed-text"></span><span class="cursor">|</span>
+                    </div>
+                    
+                    <!-- Action Buttons (Magnetic) -->
+                    <div class="btn-group">
+                        <a href="#projects" class="btn magnetic-btn">[ VIEW PROJECTS ]</a>
+                        <a href="#contact" class="btn magnetic-btn-outline">[ CONTACT ME ]</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LIVE STATUS PANEL ===== -->
+        <section id="status" class="section-padding">
+            <div class="container">
+                <div class="status-grid glassmorphism">
+                    <div class="status-item">
+                        <span class="status-label">SYSTEM STATUS</span>
+                        <span class="status-value online">ONLINE</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">AI ENGINE</span>
+                        <span class="status-value active">ACTIVE</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">ROBOTICS</span>
+                        <span class="status-value ready">READY</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">VISION SYSTEM</span>
+                        <span class="status-value running">RUNNING</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">EMBEDDED DEVICES</span>
+                        <span class="status-value connected">CONNECTED</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">NETWORK</span>
+                        <span class="status-value secure">SECURE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about" class="section-padding">
+            <div class="container glassmorphism about-box">
+                <div class="about-text">
+                    <h2 class="section-title">// ABOUT_SYSTEM</h2>
+                    <p class="bio">I am an Electrical & Electronic Engineering student at Shahjalal University of Science and Technology. I specialize in bridging the physical world with artificial intelligence. My work lies at the intersection of Robotics, Embedded Systems, and Computer Vision.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" data-count="12">
+                        <h3 class="stat-number">0</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-card" data-count="8">
+                        <h3 class="stat-number">0</h3>
+                        <p>Research Works</p>
+                    </div>
+                    <div class="stat-card" data-count="5">
+                        <h3 class="stat-number">0</h3>
+                        <p>Robotics Systems</p>
+                    </div>
+                    <div class="stat-card" data-count="15">
+                        <h3 class="stat-number">0</h3>
+                        <p>PCB Designs</p>
+                    </div>
+                    <div class="stat-card" data-count="6">
+                        <h3 class="stat-number">0</h3>
+                        <p>IoT Devices</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section id="skills" class="section-padding">
+            <div class="container">
+                <h2 class="section-title center">// TECH_STACK_LOADED</h2>
+                <div class="skills-grid">
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">Embedded Systems (ESP32)</div>
+                        <div class="skill-bar"><div class="progress" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">Arduino & STM32</div>
+                        <div class="skill-bar"><div class="progress" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">Computer Vision (OpenCV)</div>
+                        <div class="skill-bar"><div class="progress" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">Python & ROS2</div>
+                        <div class="skill-bar"><div class="progress" style="width: 80%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">AI & Machine Learning</div>
+                        <div class="skill-bar"><div class="progress" style="width: 75%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">PCB Design (Fusion 360)</div>
+                        <div class="skill-bar"><div class="progress" style="width: 88%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">MATLAB</div>
+                        <div class="skill-bar"><div class="progress" style="width: 70%"></div></div>
+                    </div>
+                    <div class="skill-card glassmorphism">
+                        <div class="skill-header">IoT Architecture</div>
+                        <div class="skill-bar"><div class="progress" style="width: 92%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects" class="section-padding">
+            <div class="container">
+                <h2 class="section-title center">// ACTIVE_PROJECTS</h2>
+                <div class="projects-grid">
+                    
+                    <div class="project-card tilt-card glassmorphism">
+                        <div class="card-image"><img src="https://via.placeholder.com/600x400" alt="Face Recognition"></div>
+                        <div class="card-content">
+                            <h3>Face Recognition System</h3>
+                            <p>AI-powered attendance system using OpenCV and Raspberry Pi.</p>
+                            <div class="tech-tags">
+                                <span>OpenCV</span><span>Python</span><span>RPi</span>
+                            </div>
+                            <a href="#" class="btn-small">VIEW SYSTEM</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-card glassmorphism">
+                        <div class="card-image"><img src="https://via.placeholder.com/600x400" alt="Lane Detection"></div>
+                        <div class="card-content">
+                            <h3>Autonomous Lane Vehicle</h3>
+                            <p>Self-driving prototype utilizing computer vision and PID control.</p>
+                            <div class="tech-tags">
+                                <span>ROS2</span><span>Python</span><span>PID</span>
+                            </div>
+                            <a href="#" class="btn-small">VIEW SYSTEM</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-card glassmorphism">
+                        <div class="card-image"><img src="https://via.placeholder.com/600x400" alt="IoT Monitoring"></div>
+                        <div class="card-content">
+                            <h3>Industrial Motor Monitor</h3>
+                            <p>Real-time motor health analysis using IoT and predictive maintenance.</p>
+                            <div class="tech-tags">
+                                <span>ESP32</span><span>MQTT</span><span>AI</span>
+                            </div>
+                            <a href="#" class="btn-small">VIEW SYSTEM</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-card glassmorphism">
+                        <div class="card-image"><img src="https://via.placeholder.com/600x400" alt="Smart Home"></div>
+                        <div class="card-content">
+                            <h3>AI Smart Home Hub</h3>
+                            <p>Home automation with voice control and motion prediction.</p>
+                            <div class="tech-tags">
+                                <span>NodeMCU</span><span>RPi</span><span>Python</span>
+                            </div>
+                            <a href="#" class="btn-small">VIEW SYSTEM</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ROBOTICS DASHBOARD ===== -->
+        <section id="dashboard" class="section-padding">
+            <div class="container">
+                <h2 class="section-title center">// ROBOTICS_DASHBOARD <span class="blink">ONLINE</span></h2>
+                <div class="dashboard-grid glassmorphism">
+                    <div class="dash-item">
+                        <span class="dash-label">CPU Usage</span>
+                        <div class="dash-value" id="cpuUsage">45%</div>
+                        <div class="mini-bar"><div class="mini-progress" id="cpuBar" style="width: 45%"></div></div>
+                    </div>
+                    <div class="dash-item">
+                        <span class="dash-label">Sensor Status</span>
+                        <div class="dash-value active-text">ONLINE</div>
+                    </div>
+                    <div class="dash-item">
+                        <span class="dash-label">Battery Level</span>
+                        <div class="dash-value" id="batteryLevel">87%</div>
+                        <div class="mini-bar"><div class="mini-progress" id="batteryBar" style="width: 87%"></div></div>
+                    </div>
+                    <div class="dash-item">
+                        <span class="dash-label">Robot Position</span>
+                        <div class="dash-value">X: <span id="posX">12.4</span>m  Y: <span id="posY">45.7</span>m</div>
+                    </div>
+                    <div class="dash-item">
+                        <span class="dash-label">AI Confidence</span>
+                        <div class="dash-value" id="aiConfidence">98%</div>
+                        <div class="mini-bar"><div class="mini-progress" id="confidenceBar" style="width: 98%"></div></div>
+                    </div>
+                    <div class="dash-item">
+                        <span class="dash-label">Motor Speed</span>
+                        <div class="dash-value" id="motorSpeed">4200 RPM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TIMELINE ===== -->
+        <section id="timeline" class="section-padding">
+            <div class="container">
+                <h2 class="section-title center">// SYSTEM_CORE_HISTORY</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-content glassmorphism">
+                            <h4>2026 – Present</h4>
+                            <h3>Robotics Researcher</h3>
+                            <p>Developing autonomous navigation algorithms for mobile robots.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glassmorphism">
+                            <h4>2025</h4>
+                            <h3>Advanced AI Projects</h3>
+                            <p>Designed and implemented an AI surveillance camera system.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glassmorphism">
+                            <h4>2024</h4>
+                            <h3>First Robotics Competition</h3>
+                            <p>Led the robotics team to a national championship in autonomous EV design.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glassmorphism">
+                            <h4>2023</h4>
+                            <h3>Embedded Systems Pioneer</h3>
+                            <p>Designed custom PCBs for an IoT smart energy monitoring system.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glassmorphism">
+                            <h4>2022</h4>
+                            <h3>University Enrollment</h3>
+                            <p>Began B.Sc. in Electrical & Electronic Engineering at SUST.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2 class="section-title center">// OPEN_COMMS</h2>
+                <div class="contact-wrapper glassmorphism">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>DESIGNATION: NAME</label>
+                            <input type="text" placeholder="Enter name..." />
+                        </div>
+                        <div class="form-group">
+                            <label>TERMINAL ID: EMAIL</label>
+                            <input type="email" placeholder="Enter email..." />
+                        </div>
+                        <div class="form-group">
+                            <label>DATAPACK: MESSAGE</label>
+                            <textarea rows="5" placeholder="Enter message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn magnetic-btn">[ SEND TRANSMISSION ]</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
